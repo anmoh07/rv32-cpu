@@ -8,53 +8,13 @@ Single-cycle RV32I core implemented in SystemVerilog and simulated using QuestaS
 - Combinational instruction/data memory reads
 - Synchronous register and memory writes
 - Modular datapath design
+- "ECALL" and "EBREAK" instructions are omitted as they have no reasonable defined behaviour for this project
 
 ## Toolchain
 
 - SystemVerilog
 - QuestaSim
 - RISC-V GNU Toolchain
-
-## Implemented Instructions
-
-### Arithmetic / Logic
-- ADD
-- SUB
-- XOR
-- OR
-- AND
-- SLL
-- SRL
-- SRA
-- SLT
-- SLTU
-
-### Immediate Arithmetic
-- ADDI
-- XORI
-- ORI
-- ANDI
-- SLLI
-- SRLI
-- SRAI
-- SLTI
-- SLTIU
-
-### Branches
-- BEQ
-- BNE
-- BLT
-- BGE
-- BLTU
-- BGEU
-
-### Jumps
-- JAL
-- JALR
-
-### Memory
-- LW
-- SW
 
 ## Datapath Overview
 
@@ -87,9 +47,3 @@ rtl/
     - data_mem.sv
     - cpu_top.sv
 
-## Future Work
-
-- Pipelined implementation
-- Hazard handling
-- FPGA deployment
-- Asynchronous prototyping
