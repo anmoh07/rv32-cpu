@@ -108,14 +108,14 @@ begin
 
 		JAL:
 		begin
-			branch_op = 3'b110;
+			branch_op = 3'b010;
 			branch_enable = 1'b1;
 			wb_sel = 2'b11;
 		end		
 
 		JALR:
 		begin
-			branch_op = 3'b111;
+			branch_op = 3'b011;
 			branch_enable = 1'b1;
 			wb_sel = 2'b11;
 		end
