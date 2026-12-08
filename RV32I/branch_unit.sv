@@ -18,12 +18,13 @@ typedef enum logic [2:0]
 	
 	BEQ,
 	BNE,
+	JAL,
+	JALR,
 	BLT,
 	BGE,
 	BLTU,
-	BGEU,
-	JAL,
-	JALR
+	BGEU
+
 
 } op_t;
 
@@ -43,12 +44,13 @@ new_pc = pc_inc4;
 
 		BEQ: new_pc = (rs1 == rs2) ? branch_target : pc_inc4;
 		BNE: new_pc = (rs1 != rs2) ? branch_target : pc_inc4;
+		JAL: new_pc = branch_target;
+		JALR: new_pc = (immediate + rs1) & 32'hFFFFFFFE;
 		BLT: new_pc = ($signed(rs1) < $signed(rs2)) ? branch_target : pc_inc4;
 		BGE: new_pc = ($signed(rs1) >= $signed(rs2)) ? branch_target : pc_inc4;
 		BLTU: new_pc = (rs1 < rs2) ? branch_target : pc_inc4;
 		BGEU: new_pc = (rs1 >= rs2) ? branch_target : pc_inc4;
-		JAL: new_pc = branch_target;
-		JALR: new_pc = (immediate + rs1) & 32'hFFFFFFFE;
+
 	endcase
 	end
 
