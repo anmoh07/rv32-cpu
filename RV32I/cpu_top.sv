@@ -1,23 +1,52 @@
 module cpu_top
 (
+
+	input logic clk,
 	input logic reset,
-	input logic clk
+
+	output logic [31:0] pc,
+	input logic [31:0] instruction,
+
+	output logic [31:0] alu_result,
+	output logic [31:0] read_value_2,
+	input logic [31:0] dm_read_value,
+	output logic dm_write_enable,
+	input logic dm_valid_read,
+	output logic [2:0] load_store_type,
+	output logic reading_from_dm
+
 );
 
-
-logic [31:0] pc;
-logic [31:0] instruction;
 
 logic [6:0] opcode;
 logic [4:0] rs1;
 logic [4:0] rs2;
-logic [4:0] rd;
 logic [2:0] funct3;
 logic [6:0] funct7;
 logic [31:0] immediate;
 
 logic [31:0] read_value_1;
-logic [31:0] read_value_2;
+
+logic [1:0] wb_sel; //0 for no wb, 1 for alu result, 2 for loaded value, 3 for pc + 4 (jal, jalr)
+
+logic [3:0] alu_op;
+logic alu_sel; //0 for read_value_2, 1 for immediate
+logic [31:0] alu_operand_1;
+assign alu_operand_1 = (auipc) ? pc : read_value_1;
+logic [31:0] alu_operand_2;
+assign alu_operand_2 = (alu_sel) ? immediate : read_value_2;
+logic alu_result_valid;
+
+logic [31:0] new_pc;
+logic [2:0] branch_op;
+logic branch_enable;
+
+logic auipc;
+
+logic [31:0] wb_value;
+logic [4:0] rd;
+logic wb_enable; //0 for not enabled, 1 for enabled
+
 
 	pc pc_inst
 	(
@@ -28,14 +57,6 @@ logic [31:0] read_value_2;
 		.pc(pc)
 	);
 
-	rom rom_inst
-	(
-		
-		.address(pc),
-
-		.instruction(instruction)
-
-	);
 
 
 
@@ -94,32 +115,9 @@ logic [31:0] read_value_2;
 
 		.auipc(auipc),
 
-		.wb_sel(wb_sel) //1 for alu_result
+		.wb_sel(wb_sel)
 
 	);
-
-logic [31:0] wb_value;
-logic wb_enable; //0 for not enabled, 1 for enabled
-logic [1:0] wb_sel; //0 for no wb, 1 for alu result, 2 for loaded value, 3 for pc + 4 (jal, jalr)
-
-logic [3:0] alu_op;
-logic alu_sel; //0 for read_value_2, 1 for immediate
-logic [31:0] alu_operand_1;
-assign alu_operand_1 = (auipc) ? pc : read_value_1;
-logic [31:0] alu_operand_2;
-assign alu_operand_2 = (alu_sel) ? immediate : read_value_2;
-logic [31:0] alu_result;
-logic alu_result_valid;
-
-logic [31:0] new_pc;
-logic [2:0] branch_op;
-logic branch_enable;
-
-logic dm_write_enable;
-logic [2:0] load_store_type;
-logic [31:0] dm_read_value;
-logic dm_valid_read;
-logic reading_from_dm;
 
 always_comb
 begin
@@ -178,19 +176,5 @@ end
 	);
 
 
-	data_mem data_mem_inst
-	(
-
-		.clk(clk),
-		.reading(reading_from_dm),
-		.write_enable(dm_write_enable),
-		.address(alu_result),
-		.write_value(read_value_2),
-		.load_store_type(load_store_type),
-	
-		.read_value(dm_read_value),
-		.valid_read(dm_valid_read)
-
-	);
 
 endmodule
