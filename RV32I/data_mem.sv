@@ -1,16 +1,16 @@
 module data_mem
 (
 
-	input logic 		clk, //self explanatory 
+	input logic clk, //self explanatory 
 
-	input logic 		reading, //low for no reading intended, high for reading intended
-	input logic 		write_enable, //self explanatory 
+	input logic reading, //low for no reading intended, high for reading intended
+	input logic write_enable, //self explanatory 
 	input logic [31:0] 	address, //for read or write, since it doesn't happen in the same instruction
 	input logic [31:0] 	write_value, //self explanatory 
-	input logic [2:0] 	load_store_type, //choosing between the operations (write hf, read byte unsigned, etc) 
+	input logic [2:0] load_store_type, //choosing between the operations (write hf, read byte unsigned, etc) 
 	
-	output logic [31:0] 	read_value, //self explanatory 
-	output logic 		valid_read //Is the valid read junk or useful (whether it was an invalid read attempt or write instruction that also reads or nothing, etc)
+	output logic [31:0] read_value, //self explanatory 
+	output logic valid_read //Is the valid read junk or useful (whether it was an invalid read attempt or write instruction that also reads or nothing, etc)
 
 );
 
