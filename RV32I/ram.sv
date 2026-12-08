@@ -1,4 +1,4 @@
-module rom
+module ram
 (
 
 	input logic [31:0] pc,
