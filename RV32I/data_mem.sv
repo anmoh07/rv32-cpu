@@ -37,11 +37,11 @@ else if ((load_store_type == 3'b010) && (address[1:0] == 2'b00))
 
 	read_value = memory_value;
 
-else if (load_store_type == 3'b011)
+	else if (load_store_type == 3'b100)
 
 	read_value = {{24{1'b0}}, memory_value[8*address[1:0] +: 8]};
 
-else if ((load_store_type == 3'b100) && (address[0] == 1'b0))
+	else if ((load_store_type == 3'b101) && (address[0] == 1'b0))
 
 	read_value = {{16{1'b0}}, memory_value[16*address[1] +: 16]};
 
