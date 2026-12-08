@@ -26,3 +26,5 @@ end
 
 
 endmodule
+
+//updates the pc. Takes in a new pc from outside
