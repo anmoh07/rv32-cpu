@@ -21,7 +21,7 @@ module memory_top
 	ram ram_inst
 	(
 		
-		.address(pc),
+		.pc(pc),
 
 		.instruction(instruction)
 
