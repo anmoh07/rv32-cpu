@@ -1,0 +1,14 @@
+# Backup files
+*.bak
+
+# QuestaSim / ModelSim simulation artifacts
+work/
+msim/
+UVM/
+transcript
+vsim.wlf
+*.vstf
+*.mpf
+*.cr.mti
+modelsim.ini
+tcl_stacktrace.txt
